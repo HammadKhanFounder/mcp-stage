@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.mcp-stage/
+brag-output/
+brag-output-vertical/
+*.log
+.DS_Store
+Thumbs.db

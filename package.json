@@ -1,0 +1,45 @@
+{
+  "name": "mcp-stage",
+  "version": "0.1.0",
+  "description": "git diff + git commit for AI agent actions. A universal staging proxy for any stdio MCP server.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "mcp-stage": "./dist/src/cli.js"
+  },
+  "exports": {
+    ".": "./dist/src/index.js"
+  },
+  "files": [
+    "dist/src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test dist/test/*.test.js",
+    "verify": "npm run build && npm test",
+    "dev": "node dist/src/cli.js",
+    "demo": "node dist/src/cli.js demo"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "claude-code",
+    "cursor",
+    "codex",
+    "staging",
+    "diff",
+    "proxy",
+    "security",
+    "human-in-the-loop"
+  ],
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
