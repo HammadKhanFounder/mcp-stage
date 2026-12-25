@@ -10,7 +10,7 @@ Guide for AI coding agents (Claude Code, OpenCode, Codex, Cursor, Gemini CLI) wo
 
 ```bash
 npm run build        # Compile TypeScript to dist/
-npm test             # Run Node built-in test runner on dist/test/*.test.js
+npm test             # Run Node built-in test runner on the compiled tests in dist/test/ (listed explicitly in package.json so Windows + Node 20 works, where neither the shell nor Node expands globs)
 npm run verify       # Build and run all tests
 node dist/src/cli.js demo
 ```
