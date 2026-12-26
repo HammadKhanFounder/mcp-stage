@@ -187,7 +187,9 @@ export class StageStore {
         createdAt: now,
         updatedAt: now,
         status: "pending",
-        approved: true,
+        // CRITICAL actions start unapproved: the reviewer must opt in explicitly,
+        // so a plain commit can never execute one by default.
+        approved: input.risk !== "CRITICAL",
         edited: false,
         toolName: input.toolName,
         serverLabel: input.serverLabel,

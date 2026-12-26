@@ -103,4 +103,20 @@ describe("StageStore", () => {
     assert.equal(state.actions.find((a) => a.id === a1.id)?.status, "committed");
     assert.equal(state.actions.find((a) => a.id === a2.id)?.error, "SMTP refused");
   });
+
+  it("stages CRITICAL actions unapproved so commit skips them by default", () => {
+    const crit = store.stage({
+      toolName: "run_sql",
+      serverLabel: "db",
+      upstream: { command: "node", args: ["db.js"] },
+      arguments: { sql: "DELETE FROM sessions;" },
+      risk: "CRITICAL",
+      reason: "unbounded DELETE",
+      sessionId: "ses_1",
+      summary: "run_sql(DELETE FROM sessions;)",
+    });
+    assert.equal(crit.approved, false);
+    // Reviewer can still opt in explicitly
+    assert.equal(store.setApproved(crit.id, true).approved, true);
+  });
 });
